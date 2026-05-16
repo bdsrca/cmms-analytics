@@ -1,10 +1,13 @@
 # Changelog
 
-## 1.0.0
+## 0.2.0
 
-- Created public-safe CMMS analytics and reporting documentation.
-- Added README covering report library, quick runner, dashboard widgets, exports, and API flow.
-- Added Mermaid architecture, data-flow, and sequence diagrams.
-- Added SVG visual assets for architecture, report library, widgets, and dashboard selection.
-- Added sanitized TypeScript code examples.
-- Added screenshot guidance and public-safety notes.
+- Reworked the repository as a portfolio-ready CMMS analytics showcase.
+- Added detailed English README and case study.
+- Added sanitized diagrams and mock screenshots.
+- Added runnable JavaScript examples for report lookup, filter normalization, query planning, prompt routing, export planning, dashboard metrics, alert thresholds, and runtime guards.
+- Added tests for the representative code paths.
+
+## 0.1.0
+
+- Initial documentation-first reporting showcase.

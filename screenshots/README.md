@@ -1,22 +1,13 @@
 # Screenshots
 
-This folder is reserved for sanitized product screenshots.
+The images in this folder are sanitized mockups. They are intended for portfolio use and GitHub documentation.
 
-The documentation currently uses SVG diagrams in `assets/` so the repository remains complete
-without exposing raw UI screenshots.
+Do not replace them with production screenshots unless the image has been reviewed for:
 
-## Screenshots to Add Later
-
-1. `reports-library.jpg` - Reports page with search, quick runner, module groups, and recent
-   exports.
-2. `dashboard-widgets.jpg` - Dashboard showing KPI cards, charts, exception lists, and tables.
-3. `dashboard-selection.jpg` - Dashboard selection modal for choosing visible widgets.
-4. `report-output.jpg` - A report result with sanitized rows, totals, and export controls.
-
-## Sanitization Checklist
-
-- Replace tenant names with `tenant_demo`.
-- Remove user names and private emails.
-- Mask work-order numbers, asset IDs, report IDs, and internal identifiers.
-- Remove production URLs and environment labels.
-- Use synthetic table rows if real operational data appears.
+- private branding
+- real tenants
+- real user names or emails
+- work-order ids
+- equipment ids tied to a customer
+- production URLs
+- cookies, tokens, or browser profile details

@@ -1,0 +1,219 @@
+[
+  {
+    "id": "workOrders.open",
+    "title": "Open Work Orders",
+    "module": "workOrders",
+    "formats": [
+      "preview",
+      "xlsx",
+      "pdf"
+    ],
+    "tags": [
+      "backlog",
+      "open",
+      "maintenance"
+    ]
+  },
+  {
+    "id": "workOrders.overdue",
+    "title": "Overdue Work Orders",
+    "module": "workOrders",
+    "formats": [
+      "preview",
+      "xlsx",
+      "pdf"
+    ],
+    "tags": [
+      "overdue",
+      "risk",
+      "due-date"
+    ]
+  },
+  {
+    "id": "workOrders.openByBuilding",
+    "title": "Open Work Orders by Building",
+    "module": "workOrders",
+    "formats": [
+      "preview",
+      "xlsx",
+      "pdf"
+    ],
+    "tags": [
+      "building",
+      "backlog",
+      "location"
+    ]
+  },
+  {
+    "id": "workOrders.aging",
+    "title": "Work Order Aging",
+    "module": "workOrders",
+    "formats": [
+      "preview",
+      "xlsx",
+      "pdf"
+    ],
+    "tags": [
+      "aging",
+      "backlog"
+    ]
+  },
+  {
+    "id": "workOrders.mttrByBuilding",
+    "title": "MTTR by Building",
+    "module": "workOrders",
+    "formats": [
+      "preview",
+      "xlsx",
+      "pdf"
+    ],
+    "tags": [
+      "mttr",
+      "repair",
+      "building"
+    ]
+  },
+  {
+    "id": "workOrders.repeatOffenders",
+    "title": "Repeat Work by Equipment",
+    "module": "workOrders",
+    "formats": [
+      "preview",
+      "xlsx",
+      "pdf"
+    ],
+    "tags": [
+      "repeat",
+      "failure",
+      "equipment"
+    ]
+  },
+  {
+    "id": "workOrders.costDrivers",
+    "title": "Work Order Cost Drivers",
+    "module": "workOrders",
+    "formats": [
+      "preview",
+      "xlsx"
+    ],
+    "tags": [
+      "cost",
+      "labor",
+      "materials"
+    ]
+  },
+  {
+    "id": "inventory.reorder",
+    "title": "Inventory Needs Reorder",
+    "module": "inventory",
+    "formats": [
+      "preview",
+      "xlsx",
+      "pdf"
+    ],
+    "tags": [
+      "reorder",
+      "low-stock",
+      "parts"
+    ]
+  },
+  {
+    "id": "inventory.belowMin",
+    "title": "Inventory Below Minimum",
+    "module": "inventory",
+    "formats": [
+      "preview",
+      "xlsx",
+      "pdf"
+    ],
+    "tags": [
+      "below-min",
+      "parts",
+      "risk"
+    ]
+  },
+  {
+    "id": "inventory.zeroStock",
+    "title": "Zero Stock Parts",
+    "module": "inventory",
+    "formats": [
+      "preview",
+      "xlsx",
+      "pdf"
+    ],
+    "tags": [
+      "stockout",
+      "parts"
+    ]
+  },
+  {
+    "id": "equipment.withOpenWOs",
+    "title": "Assets with Open Work Orders",
+    "module": "equipment",
+    "formats": [
+      "preview",
+      "xlsx",
+      "pdf"
+    ],
+    "tags": [
+      "asset",
+      "open-work"
+    ]
+  },
+  {
+    "id": "equipment.critical",
+    "title": "Critical Equipment",
+    "module": "equipment",
+    "formats": [
+      "preview",
+      "xlsx",
+      "pdf"
+    ],
+    "tags": [
+      "criticality",
+      "asset"
+    ]
+  },
+  {
+    "id": "equipment.uptimeTrend",
+    "title": "Equipment Uptime Trend",
+    "module": "equipment",
+    "formats": [
+      "preview",
+      "xlsx"
+    ],
+    "tags": [
+      "uptime",
+      "trend"
+    ]
+  },
+  {
+    "id": "pm.complianceSummary",
+    "title": "PM Compliance Summary",
+    "module": "pm",
+    "formats": [
+      "preview",
+      "xlsx",
+      "pdf"
+    ],
+    "tags": [
+      "pm",
+      "compliance",
+      "preventive"
+    ]
+  },
+  {
+    "id": "admin.exportHistory",
+    "title": "Report Export History",
+    "module": "admin",
+    "formats": [
+      "preview",
+      "xlsx"
+    ],
+    "tags": [
+      "audit",
+      "export",
+      "history"
+    ]
+  }
+]

@@ -1,0 +1,129 @@
+{
+  "workOrders": [
+    {
+      "id": "WO-1001",
+      "title": "Replace air filter",
+      "status": "open",
+      "priority": "medium",
+      "building": "North Plant",
+      "equipmentId": "AHU-01",
+      "createdAt": "2026-05-01",
+      "dueDate": "2026-05-08",
+      "completedAt": null,
+      "cost": 180
+    },
+    {
+      "id": "WO-1002",
+      "title": "Compressor vibration check",
+      "status": "open",
+      "priority": "urgent",
+      "building": "North Plant",
+      "equipmentId": "CMP-07",
+      "createdAt": "2026-04-27",
+      "dueDate": "2026-05-02",
+      "completedAt": null,
+      "cost": 640
+    },
+    {
+      "id": "WO-1003",
+      "title": "Forklift battery issue",
+      "status": "closed",
+      "priority": "high",
+      "building": "Warehouse",
+      "equipmentId": "FL-03",
+      "createdAt": "2026-04-20",
+      "dueDate": "2026-04-22",
+      "completedAt": "2026-04-23",
+      "cost": 420
+    },
+    {
+      "id": "WO-1004",
+      "title": "Pump seal inspection",
+      "status": "open",
+      "priority": "high",
+      "building": "Utilities",
+      "equipmentId": "PMP-12",
+      "createdAt": "2026-05-06",
+      "dueDate": "2026-05-12",
+      "completedAt": null,
+      "cost": 280
+    },
+    {
+      "id": "WO-1005",
+      "title": "Lighting repair",
+      "status": "closed",
+      "priority": "low",
+      "building": "Warehouse",
+      "equipmentId": "EL-02",
+      "createdAt": "2026-05-02",
+      "dueDate": "2026-05-04",
+      "completedAt": "2026-05-04",
+      "cost": 95
+    },
+    {
+      "id": "WO-1006",
+      "title": "Conveyor belt alignment",
+      "status": "open",
+      "priority": "medium",
+      "building": "Line 2",
+      "equipmentId": "CV-02",
+      "createdAt": "2026-04-15",
+      "dueDate": "2026-04-30",
+      "completedAt": null,
+      "cost": 730
+    }
+  ],
+  "inventory": [
+    {
+      "sku": "BRG-6205",
+      "name": "Bearing 6205",
+      "qty": 3,
+      "minQty": 8,
+      "unitCost": 22
+    },
+    {
+      "sku": "FLT-AHU-16",
+      "name": "AHU Filter 16x20",
+      "qty": 18,
+      "minQty": 10,
+      "unitCost": 12
+    },
+    {
+      "sku": "BELT-CV-02",
+      "name": "Conveyor Belt CV-02",
+      "qty": 0,
+      "minQty": 2,
+      "unitCost": 310
+    },
+    {
+      "sku": "SEAL-PMP-12",
+      "name": "Pump Seal Kit",
+      "qty": 4,
+      "minQty": 4,
+      "unitCost": 85
+    }
+  ],
+  "equipment": [
+    {
+      "id": "CMP-07",
+      "name": "Compressor 7",
+      "building": "North Plant",
+      "criticality": "high",
+      "status": "running"
+    },
+    {
+      "id": "PMP-12",
+      "name": "Pump 12",
+      "building": "Utilities",
+      "criticality": "medium",
+      "status": "running"
+    },
+    {
+      "id": "CV-02",
+      "name": "Conveyor 2",
+      "building": "Line 2",
+      "criticality": "high",
+      "status": "degraded"
+    }
+  ]
+}

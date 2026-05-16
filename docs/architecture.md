@@ -1,47 +1,40 @@
 # Architecture
 
-The analytics layer sits between CMMS operational data and the reporting UI.
+The analytics layer is built around a single report spine. Every surface uses the same basic path:
 
-## UI Layer
+1. Identify the tenant and user.
+2. Check permission for the requested report.
+3. Normalize filters and limits.
+4. Look up the report in the registry.
+5. Build a query plan.
+6. Run the scoped query.
+7. Shape the result for the requested output.
+8. Write audit context.
 
-The UI contains report search, a quick runner, module groups, recent exports, dashboard widgets,
-and dashboard selection controls.
+![Architecture](../assets/analytics-architecture.svg)
 
-Users do not need to know the underlying table or route names. They select a report, filter it,
-and choose a format.
+## Why this structure works
 
-## API Layer
+It prevents each page from becoming its own reporting system. The dashboard, report page, export route, and assisted report router all use shared definitions and shared guardrails.
 
-The API receives report keys, filters, format options, and tenant context. It validates that the
-requested report exists and that the requested output format is supported.
+## Main components
 
-The API does not return raw database rows directly to every widget. It delegates loading and
-formatting to report services.
+### Report registry
 
-## Report Registry
+The registry stores the public identity of each report: id, title, module, tags, and supported output formats.
 
-The registry describes available reports:
+### Query planner
 
-- report key
-- module
-- display name
-- supported formats
-- default filters
-- response shape
+The planner translates a report id into a controlled query plan. It does not accept arbitrary field names from users.
 
-This keeps report discovery and quick runner behavior consistent.
+### Response shaper
 
-## Query Services
+The shaper turns raw rows into cards, charts, tables, totals, and export rows.
 
-Query services load work-order, inventory, equipment, PM, and audit data. Tenant context is
-applied before data is queried.
+### Export planner
 
-## Response Shaper
+The export planner decides whether a request should be immediate, queued, or blocked.
 
-The response shaper turns records into UI-ready structures: KPI cards, chart series, grouped
-tables, totals, and export rows.
+### Audit trail
 
-## Export Path
-
-Export requests can return a file response or an export job reference. The documentation keeps
-that boundary visible so larger exports can move to background processing later.
+Every meaningful run should leave a supportable record: actor, report id, filters, format, row count, duration, status, and request id.

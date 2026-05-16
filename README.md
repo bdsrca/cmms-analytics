@@ -1,250 +1,144 @@
 # Tenant-Aware CMMS Analytics, Reports, and Export API
 
-This repository documents a public-safe CMMS analytics and reporting layer for maintenance
-operations.
+This repository is a public-safe technical showcase for a modern CMMS/EAM analytics layer. It documents how a maintenance platform can turn work orders, inventory, equipment, PM schedules, and audit logs into reports that operators can actually use.
 
-The feature covers dashboard widgets, a report library, quick report execution, export routes,
-API-shaped report responses, dashboard selections, and report-oriented operational summaries.
-It is written as a technical document, not as a product pitch.
+The focus is practical: report discovery, quick execution, dashboard widgets, export governance, alert thresholds, runtime guards, and a small plain-language report router. No private product branding, customer data, production URLs, credentials, tenant IDs, personal emails, or real operational records are included.
 
-No private product branding, customer data, production URLs, credentials, tenant IDs, private
-emails, or real operational records are included.
+![CMMS analytics architecture](assets/analytics-architecture.svg)
 
-![CMMS analytics and reporting architecture](assets/analytics-architecture.svg)
+## What this project shows
 
-## Overview
+A CMMS usually stores plenty of data. The hard part is getting the right summary to the right person without forcing them to dig through every work order.
 
-The analytics layer gives maintenance teams a structured way to review operational data without
-opening every underlying work order, asset, inventory item, or preventive maintenance record.
+This project explains and demonstrates a reporting layer with these surfaces:
 
-The main surfaces are:
+| Surface | What it does |
+| --- | --- |
+| Report library | Groups reports by module: work orders, inventory, equipment, PM, and admin. |
+| Quick runner | Runs common reports from one compact control. |
+| Plain-language router | Turns prompts such as "overdue work orders as PDF" into a known report and format. |
+| Dashboard widgets | Shows KPI cards, charts, exception lists, and operational links. |
+| Exports | Plans PDF, Excel, or CSV output with row caps and audit context. |
+| Runtime guards | Keeps previews, exports, and assisted queries bounded. |
+| Alert thresholds | Turns report numbers into clear warning and critical states. |
+| Adaptive load | Reduces dashboard pressure under heavy usage without changing business rules. |
 
-- Dashboard widgets for high-level maintenance health
-- Report library grouped by module
-- Quick runner for common reports and export formats
-- Search and filters for report discovery
-- API routes that return dashboard-ready datasets
-- Export paths for PDF or spreadsheet-style outputs
-- Dashboard selections that control which widgets appear for a tenant or user
+## Screenshots and visuals
 
-The system belongs to a multi-tenant CMMS. Maintenance admins, planners, supervisors, and
-operations leads use it to review backlog, work-order flow, inventory risk, equipment status,
-PM scheduling, and report history.
+The screenshots below are sanitized mockups based on the reporting workflow. They do not show private tenants, users, emails, work orders, or production data.
 
-## Background
+### Reports workspace
 
-CMMS reporting often spans several modules at once. A supervisor may need open work orders by
-building, overdue PMs, inventory below minimum, equipment downtime, and recent export history in
-one view.
+![Reports workspace](screenshots/reports-workspace.png)
 
-The reporting layer has to keep those views consistent:
+The reports page combines search, a quick runner, plain-language report routing, module groups, and recent export history. The page is meant for supervisors who want a report quickly, not for users who want to configure a BI tool.
 
-- Reports need tenant and role context.
-- Dashboard widgets need predictable response shapes.
-- Exports need a stable request path.
-- Report discovery needs searchable metadata.
-- Large datasets should be summarized before they are shown in the UI.
-- Public documentation should avoid raw operational records and private identifiers.
+### Analytics settings
 
-## How It Works
+![Analytics settings](screenshots/analytics-settings.png)
 
-The user can reach reporting from the CMMS reports page or from a dashboard widget.
+Settings are not just toggles. They control alert thresholds, preview sizes, export row caps, query timeout, and adaptive dashboard behavior.
 
-For a quick report, the user selects a report such as `Open Work Orders by Building`, chooses an
-output format, and runs the report. The UI sends a tenant-scoped request to the report API. The
-API validates the report key, applies module filters, loads the data, shapes the response, and
-returns rows, totals, chart data, or an export job reference.
+### Page helper
 
-For dashboard widgets, the system reads the current dashboard selection, loads the required
-widget definitions, queries the data sources, and returns card-ready metrics such as counts,
-rates, aging buckets, trend points, and exception lists.
+![Report helper panel](screenshots/report-helper-panel.png)
 
-For report search, the report library uses metadata such as report name, module, tags, and
-supported formats. The search result opens the matching report or routes the request into the
-quick runner.
+The helper explains the current page and can route simple report requests, but it does not bypass role checks or report guardrails.
 
-## System Architecture
+## Core diagrams
 
-```mermaid
-flowchart TD
-    A[Reports UI] --> B[Report Search and Quick Runner]
-    A --> C[Dashboard Widgets]
-    B --> D[Report API]
-    C --> D
-    D --> E[Report Registry]
-    D --> F[Query Services]
-    F --> G[(Work Orders)]
-    F --> H[(Inventory)]
-    F --> I[(Equipment)]
-    F --> J[(PM Records)]
-    F --> K[(Audit and Export History)]
-    D --> L[Response Shaper]
-    L --> M[Charts, Tables, KPIs, Export Jobs]
+| Diagram | Purpose |
+| --- | --- |
+| [Architecture](assets/analytics-architecture.svg) | Shows the reporting spine from UI to data domains and outputs. |
+| [Report workspace anatomy](assets/report-workspace-anatomy.svg) | Breaks down the reporting page surface. |
+| [Report runner flow](assets/report-runner-flow.svg) | Explains preview, run, and export execution. |
+| [Plain-language report routing](assets/plain-language-report-routing.svg) | Shows how assisted routing stays inside governed report plans. |
+| [Export governance](assets/export-governance.svg) | Shows access, runtime, output, and audit controls for exports. |
+| [Runtime guard settings](assets/runtime-guards-settings.svg) | Maps settings to thresholds, row caps, and adaptive load. |
+| [Dashboard widget response model](assets/dashboard-widget-response-model.svg) | Shows how shaped payloads feed cards, charts, and tables. |
+| [Report alert thresholds](assets/report-alert-thresholds.svg) | Shows warning and critical thresholds for operational reports. |
+| [Adaptive dashboard load](assets/adaptive-dashboard-load.svg) | Shows graceful degradation during heavy dashboard traffic. |
+| [Use-case matrix](assets/use-case-matrix.svg) | Helps decide what to build first and what needs tighter control. |
+| [Data model map](assets/data-model-map.svg) | Connects work orders, inventory, equipment, PM, and audit logs. |
+| [Analytics lifecycle](assets/analytics-lifecycle.svg) | Shows how metrics, investigation, exports, sharing, and tuning connect. |
+
+## Design principles
+
+### 1. Use a report registry, not scattered buttons
+
+Each report has a stable id, module, label, formats, and tags. The UI can search and group reports without knowing how each query is implemented.
+
+### 2. Apply tenant and role context before aggregation
+
+The safe path is: check tenant access, check report permission, apply scope, then run the query. Filtering after aggregation can create wrong totals or accidental leakage.
+
+### 3. Return shaped responses
+
+Dashboard widgets should receive card-ready and chart-ready payloads. The UI should not re-compute business metrics differently on every page.
+
+### 4. Treat exports as controlled operations
+
+Exports can move data out of the app. They need format rules, row limits, entitlement checks, safe filenames, recent history, and audit records.
+
+### 5. Keep assisted reporting inside the same path
+
+A natural-language report request should only select a known report, output format, and safe query plan. It should not become a free-form database query.
+
+## Try the code samples
+
+The code in `src/` is small, public-safe, and runnable. It demonstrates the core behavior without depending on a private app or database.
+
+```bash
+npm test
+npm run demo
 ```
 
-The main components are:
+The demo prints a report package for a request such as `Overdue work orders as PDF`, including the matched report, output format, export plan, dashboard cards, and threshold badges.
 
-- **Reports UI:** Report library, quick runner, search, shortcuts, dashboard selections, and
-  export controls.
-- **Report API:** Validates the report key, tenant context, filters, format, and requested
-  module.
-- **Report registry:** Stores report metadata such as module, label, supported formats, and
-  default parameters.
-- **Query services:** Load data from work orders, inventory, equipment, PM, and audit history.
-- **Response shaper:** Converts raw records into KPI cards, chart series, grouped tables, and
-  export-ready rows.
-- **Export path:** Returns a file response or an export job reference depending on report size
-  and format.
-
-## Data Flow
-
-```mermaid
-flowchart LR
-    A[User Selects Report] --> B[Report Key and Filters]
-    B --> C[Tenant and Role Context]
-    C --> D[Report Registry Lookup]
-    D --> E[Query Service]
-    E --> F[Module Data]
-    F --> G[Aggregation and Formatting]
-    G --> H{Output Format}
-    H -->|Dashboard| I[Cards, Charts, Tables]
-    H -->|Excel or CSV| J[Export Rows]
-    H -->|PDF| K[Printable Report]
-    I --> L[Reports UI]
-    J --> M[Export History]
-    K --> M
-```
-
-## Feature Breakdown
-
-- **Report library:** Groups reports by module so users can browse work-order, inventory,
-  equipment, and admin reports without remembering internal report IDs.
-- **Quick runner:** Lets users choose a common report and output format without opening a
-  separate configuration screen.
-- **Report search:** Filters report definitions by name, module, ID, or tags.
-- **Dashboard widgets:** Show operational metrics such as backlog, overdue work, inventory
-  risk, downtime, completion rate, and aging buckets.
-- **Dashboard selections:** Store which widgets or dashboards should appear for a workspace.
-- **Export history:** Keeps recent exports visible outside the primary task area.
-- **API-shaped responses:** Return stable objects for cards, charts, tables, totals, and export
-  jobs.
-- **Tenant-aware filtering:** Applies tenant context before report data is loaded.
-
-## Code Walkthrough
-
-The selected snippets are in
-[code-samples/selected-snippets.md](code-samples/selected-snippets.md). They use sanitized
-TypeScript examples for report registry lookup, filter normalization, widget response shaping,
-export planning, and report search.
-
-## Screenshots / Visuals
-
-### Reports Library
-
-![Reports library and quick runner](assets/reports-library.svg)
-
-The report library view shows search, shortcuts, quick runner controls, module groups, and
-recent exports in one reporting workspace.
-
-### Dashboard Widgets
-
-![Analytics dashboard widgets](assets/dashboard-widgets.svg)
-
-The dashboard view shows how KPI cards, exception lists, charts, and tables can share the same
-tenant-scoped report response model.
-
-### Dashboard Selection
-
-![Dashboard selection modal](assets/dashboard-selection.svg)
-
-Dashboard selection lets admins or users choose which analytics widgets appear without changing
-the report API.
-
-See [screenshots/README.md](screenshots/README.md) for guidance on adding sanitized product
-screenshots later.
-
-## Design Decisions
-
-### Report Registry
-
-Reports are described in a registry instead of being hard-coded into each UI card.
-
-The alternative is to bind every report button directly to a route. A registry keeps labels,
-modules, supported formats, and default parameters in one place.
-
-### Response Shapes for UI Components
-
-The API returns shaped data for cards, charts, tables, and exports.
-
-The alternative is to return raw records and let every component aggregate data differently.
-Centralized shaping keeps widgets consistent and makes exports easier to compare with the UI.
-
-### Tenant Context Before Querying
-
-Tenant and role context are applied before report data is loaded.
-
-The alternative is to filter after aggregation, which risks mixed counts, leaked rows, or
-incorrect totals.
-
-### Export Planning
-
-The export path can return rows directly or create an export job reference.
-
-The alternative is to make every export synchronous. A planned export path gives larger reports
-a safer place to add background execution later.
-
-## Known Limitations and Next Steps
-
-- Add saved filter presets for frequently used reports.
-- Add long-running export jobs for very large reports.
-- Add per-report access rules for sensitive admin or audit reports.
-- Add query performance budgets for heavy dashboard widgets.
-- Add clearer empty states for reports with no matching records.
-- Add automated checks that compare dashboard totals with exported totals.
-
-## Repository Structure
+## Repository structure
 
 ```text
 .
 |- README.md
+|- PAPER.md
 |- docs/
 |  |- architecture.md
-|  |- implementation.md
-|  |- design-decisions.md
-|  |- data-flow.md
-|  `- future-improvements.md
-|- diagrams/
-|  |- architecture.mmd
-|  |- data-flow.mmd
-|  `- sequence-flow.mmd
+|  |- report-library.md
+|  |- dashboard-widgets.md
+|  |- ai-assisted-reporting.md
+|  |- export-governance.md
+|  |- runtime-guards.md
+|  |- portfolio-notes.md
+|  `- source-code-map.md
 |- assets/
-|  |- analytics-architecture.svg
-|  |- reports-library.svg
-|  |- dashboard-widgets.svg
-|  |- dashboard-selection.svg
-|  `- README.md
+|  `- *.svg
 |- screenshots/
-|  `- README.md
-|- code-samples/
-|  |- README.md
-|  `- selected-snippets.md
+|  `- *.png
+|- data/
+|  |- report-catalog.json
+|  `- sample-maintenance-data.json
+|- src/
+|  |- reportCatalog.js
+|  |- filterNormalizer.js
+|  |- queryPlanner.js
+|  |- reportRouter.js
+|  |- analyticsEngine.js
+|  |- exportPlanner.js
+|  |- alertThresholds.js
+|  |- runtimeGuards.js
+|  `- demo.js
+|- tests/
+|  `- run-tests.js
+|- package.json
 |- CHANGELOG.md
 |- LICENSE
 `- .gitignore
 ```
 
-## Security and Privacy Notes
+## Portfolio summary
 
-This repository is public-safe by design.
+> Built a tenant-aware CMMS analytics and reporting layer with report discovery, quick execution, dashboard widgets, export planning, runtime guardrails, threshold-based operational alerts, and plain-language report routing. The design keeps reports scoped by tenant and permission, returns stable card/chart/table payloads, and treats exports as audited operations instead of simple file downloads.
 
-- Private product branding is not used.
-- No customer names, tenant IDs, production URLs, credentials, private emails, or real work
-  records are included.
-- Report examples use generic labels such as `tenant_demo`, `report_key`, and `sample_filter`.
-- Screenshots should be reviewed before publication and should not show real names, emails,
-  work-order numbers, asset identifiers, or production data.
-- Code samples are representative and sanitized.
+## Public-safety note
 
-## License
-
-MIT. See [LICENSE](LICENSE).
+This repository is safe to publish. It uses generic labels, synthetic sample data, sanitized screenshots, and representative code. It does not contain private branding, customer data, real work orders, production URLs, private emails, cookies, environment variables, credentials, API keys, or database dumps.
