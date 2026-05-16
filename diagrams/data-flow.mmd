@@ -1,0 +1,15 @@
+flowchart LR
+    A[Report Request] --> B[Report Key]
+    B --> C[Tenant and Role Context]
+    C --> D[Registry Lookup]
+    D --> E[Normalize Filters]
+    E --> F[Load Module Data]
+    F --> G[Aggregate Rows]
+    G --> H[Shape Response]
+    H --> I{Format}
+    I -->|Dashboard| J[Cards and Charts]
+    I -->|Table| K[Rows and Totals]
+    I -->|Export| L[File or Export Job]
+    J --> M[Reports UI]
+    K --> M
+    L --> N[Export History]

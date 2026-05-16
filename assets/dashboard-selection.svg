@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="620" viewBox="0 0 1400 620" role="img" aria-label="Dashboard selection workflow">
+  <rect width="1400" height="620" fill="#ffffff"/>
+  <text x="500" y="65" font-family="Arial" font-size="34" font-weight="700" fill="#0f1f46">Dashboard Selection</text>
+  <g font-family="Arial" font-size="18" font-weight="700" fill="#10203f">
+    <rect x="100" y="140" width="300" height="310" rx="18" fill="#f8fbff" stroke="#9bbcf2" stroke-width="2"/>
+    <text x="150" y="190">Available Widgets</text>
+    <text x="140" y="240" font-size="15" fill="#40516f">Backlog</text>
+    <text x="140" y="280" font-size="15" fill="#40516f">Inventory Risk</text>
+    <text x="140" y="320" font-size="15" fill="#40516f">PM Schedule</text>
+    <text x="140" y="360" font-size="15" fill="#40516f">Equipment Status</text>
+    <rect x="550" y="140" width="300" height="310" rx="18" fill="#f8fbff" stroke="#9bbcf2" stroke-width="2"/>
+    <text x="612" y="190">Selected Set</text>
+    <text x="590" y="240" font-size="15" fill="#40516f">Shown on dashboard</text>
+    <text x="590" y="280" font-size="15" fill="#40516f">Stored per context</text>
+    <text x="590" y="320" font-size="15" fill="#40516f">Loaded on page open</text>
+    <rect x="1000" y="140" width="300" height="310" rx="18" fill="#f7fffd" stroke="#0f766e" stroke-width="2"/>
+    <text x="1065" y="190">Dashboard</text>
+    <text x="1040" y="240" font-size="15" fill="#40516f">Cards</text>
+    <text x="1040" y="280" font-size="15" fill="#40516f">Charts</text>
+    <text x="1040" y="320" font-size="15" fill="#40516f">Tables</text>
+    <text x="1040" y="360" font-size="15" fill="#40516f">Exceptions</text>
+  </g>
+  <path d="M410 295 L540 295" stroke="#2563eb" stroke-width="4" fill="none" marker-end="url(#a)"/>
+  <path d="M860 295 L990 295" stroke="#2563eb" stroke-width="4" fill="none" marker-end="url(#a)"/>
+  <defs>
+    <marker id="a" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#2563eb"/>
+    </marker>
+  </defs>
+</svg>

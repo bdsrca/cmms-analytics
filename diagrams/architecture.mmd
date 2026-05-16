@@ -1,0 +1,17 @@
+flowchart TD
+    A[Reports UI] --> B[Report Search]
+    A --> C[Quick Runner]
+    A --> D[Dashboard Widgets]
+    B --> E[Report API]
+    C --> E
+    D --> E
+    E --> F[Report Registry]
+    E --> G[Filter Normalizer]
+    G --> H[Query Services]
+    H --> I[(Work Orders)]
+    H --> J[(Inventory)]
+    H --> K[(Equipment)]
+    H --> L[(PM Records)]
+    H --> M[(Audit and Export History)]
+    E --> N[Response Shaper]
+    N --> O[Cards, Charts, Tables, Exports]

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="760" viewBox="0 0 1500 760" role="img" aria-label="CMMS analytics and reporting architecture">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .panel { fill: #f8fbff; stroke: #b8cdf4; stroke-width: 2; }
+      .panel2 { fill: #f7fffd; stroke: #9bd8d2; stroke-width: 2; }
+      .box { fill: #ffffff; stroke: #c6d6ee; stroke-width: 1.7; }
+      .title { font: 700 28px Arial, sans-serif; fill: #0f1f46; }
+      .text { font: 700 18px Arial, sans-serif; fill: #10203f; }
+      .small { font: 600 15px Arial, sans-serif; fill: #40516f; }
+      .arrow { stroke: #2563eb; stroke-width: 4; fill: none; marker-end: url(#arrowhead); }
+      .guard { font: 700 22px Arial, sans-serif; fill: #0f3b5f; }
+      .dot { fill: #2563eb; }
+    </style>
+    <marker id="arrowhead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1500" height="760"/>
+  <rect class="panel" x="50" y="55" width="360" height="520" rx="20"/>
+  <text class="title" x="105" y="105">Report Surfaces</text>
+  <g transform="translate(90 145)">
+    <rect class="box" x="0" y="0" width="280" height="68" rx="12"/>
+    <text class="text" x="62" y="42">Report Library</text>
+    <rect class="box" x="0" y="88" width="280" height="68" rx="12"/>
+    <text class="text" x="65" y="130">Quick Runner</text>
+    <rect class="box" x="0" y="176" width="280" height="68" rx="12"/>
+    <text class="text" x="58" y="218">Dashboard Widgets</text>
+    <rect class="box" x="0" y="264" width="280" height="68" rx="12"/>
+    <text class="text" x="48" y="306">Dashboard Selection</text>
+  </g>
+  <rect class="panel" x="570" y="55" width="390" height="520" rx="20"/>
+  <text class="title" x="640" y="105">Report API Layer</text>
+  <g transform="translate(625 145)">
+    <rect class="box" x="0" y="0" width="280" height="58" rx="12"/>
+    <text class="text" x="70" y="37">Registry Lookup</text>
+    <rect class="box" x="0" y="78" width="280" height="58" rx="12"/>
+    <text class="text" x="66" y="115">Filter Normalization</text>
+    <rect class="box" x="0" y="156" width="280" height="58" rx="12"/>
+    <text class="text" x="82" y="193">Query Services</text>
+    <rect class="box" x="0" y="234" width="280" height="58" rx="12"/>
+    <text class="text" x="78" y="271">Response Shaper</text>
+    <rect class="box" x="0" y="312" width="280" height="58" rx="12"/>
+    <text class="text" x="92" y="349">Export Planner</text>
+  </g>
+  <rect class="panel2" x="1110" y="55" width="340" height="520" rx="20"/>
+  <text class="title" x="1174" y="105">CMMS Data</text>
+  <g transform="translate(1145 150)">
+    <rect class="box" x="0" y="0" width="270" height="65" rx="12"/>
+    <text class="text" x="80" y="40">Work Orders</text>
+    <rect class="box" x="0" y="85" width="270" height="65" rx="12"/>
+    <text class="text" x="88" y="125">Inventory</text>
+    <rect class="box" x="0" y="170" width="270" height="65" rx="12"/>
+    <text class="text" x="88" y="210">Equipment</text>
+    <rect class="box" x="0" y="255" width="270" height="65" rx="12"/>
+    <text class="text" x="104" y="295">PM Records</text>
+    <rect class="box" x="0" y="340" width="270" height="65" rx="12"/>
+    <text class="text" x="78" y="380">Export History</text>
+  </g>
+  <line class="arrow" x1="410" y1="315" x2="555" y2="315"/>
+  <line class="arrow" x1="960" y1="315" x2="1095" y2="315"/>
+  <rect class="panel" x="170" y="625" width="1160" height="78" rx="18"/>
+  <text class="guard" x="330" y="674">Tenant Context</text>
+  <circle class="dot" cx="548" cy="666" r="6"/>
+  <text class="guard" x="590" y="674">Role Filters</text>
+  <circle class="dot" cx="760" cy="666" r="6"/>
+  <text class="guard" x="802" y="674">Stable Response Shapes</text>
+  <circle class="dot" cx="1115" cy="666" r="6"/>
+  <text class="guard" x="1155" y="674">Safe Exports</text>
+</svg>
